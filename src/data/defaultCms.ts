@@ -173,7 +173,7 @@ export const DEFAULT_CMS_STATE: CmsState = {
         'Série réalisée en bord de terrain sous l’éclairage des projecteurs. Travail sur les contrastes nocturnes, les duels rapprochés et la lecture immédiate de la vitesse de jeu.',
       coverPhotoId: 'photo-05',
       photoIds: ['photo-05'],
-      videoIds: [],
+      videoIds: ['video-03', 'video-05'],
     },
     {
       id: 'proj-handball-action',
@@ -184,7 +184,7 @@ export const DEFAULT_CMS_STATE: CmsState = {
         'Captation au ras du terrain des impulsions, des tirs en suspension et des duels défensifs en gymnase. L’accent est mis sur la hauteur de saut, la tension des appuis et l’instant exact où le ballon quitte la main.',
       coverPhotoId: 'photo-01',
       photoIds: ['photo-01', 'photo-03'],
-      videoIds: [],
+      videoIds: ['video-04'],
     },
     {
       id: 'proj-football-hiver',
@@ -195,7 +195,7 @@ export const DEFAULT_CMS_STATE: CmsState = {
         'Reportage photographique en lumière naturelle diffuse. Une approche documentaire mettant en relief l’âpreté des duels et l’atmosphère particulière des rencontres disputées sous la brume.',
       coverPhotoId: 'photo-04',
       photoIds: ['photo-04'],
-      videoIds: [],
+      videoIds: ['video-02', 'video-01'],
     },
     {
       id: 'proj-football-touche',
@@ -209,7 +209,68 @@ export const DEFAULT_CMS_STATE: CmsState = {
       videoIds: [],
     },
   ],
-  videos: [],
+  videos: [
+    {
+      id: 'video-04',
+      title: 'Séquence offensive — Handball',
+      category: 'Captation de compétitions · Handball',
+      format: 'horizontal',
+      embedUrl:
+        'https://res.cloudinary.com/g89slk3o/video/upload/v1797504292/IMG_4028.mov',
+      thumbnailUrl:
+        'https://res.cloudinary.com/g89slk3o/video/upload/so_1,f_jpg,q_auto,w_1200/v1797504292/IMG_4028.jpg',
+      description:
+        'Captation en format horizontal 16:9 d’une phase d’attaque placée en salle : circulation rapide du ballon, lecture défensive et intensité face au but.',
+    },
+    {
+      id: 'video-03',
+      title: 'Transition offensive — Football',
+      category: 'Highlights sportifs · Football',
+      format: 'horizontal',
+      embedUrl:
+        'https://res.cloudinary.com/g89slk3o/video/upload/v1797504277/ScreenRecording_08-17-2026_23-30-45_1.mov',
+      thumbnailUrl:
+        'https://res.cloudinary.com/g89slk3o/video/upload/so_1,f_jpg,q_auto,w_1200/v1797504277/ScreenRecording_08-17-2026_23-30-45_1.jpg',
+      description:
+        'Séquence de match en plan large mettant en relief les appels en profondeur, la vitesse de transition et l’occupation des espaces.',
+    },
+    {
+      id: 'video-05',
+      title: 'Construction au milieu — Football',
+      category: 'Captation de compétitions · Football',
+      format: 'horizontal',
+      embedUrl:
+        'https://res.cloudinary.com/g89slk3o/video/upload/v1797504311/ScreenRecording_08-18-2026_05-49-24_1_1.mov',
+      thumbnailUrl:
+        'https://res.cloudinary.com/g89slk3o/video/upload/so_1,f_jpg,q_auto,w_1200/v1797504311/ScreenRecording_08-18-2026_05-49-24_1_1.jpg',
+      description:
+        'Vue d’ensemble captant la mise en place collective autour du rond central, les enchaînements rapides et la projection vers l’avant.',
+    },
+    {
+      id: 'video-02',
+      title: 'Intensité en match — Format 9:16',
+      category: 'Contenus verticaux · Instagram & TikTok',
+      format: 'vertical',
+      embedUrl:
+        'https://res.cloudinary.com/g89slk3o/video/upload/v1797504254/D8DA9678-0FB0-4737-93A5-B7CE01ACE56D.mp4',
+      thumbnailUrl:
+        'https://res.cloudinary.com/g89slk3o/video/upload/so_1,f_jpg,q_auto,w_900/v1797504254/D8DA9678-0FB0-4737-93A5-B7CE01ACE56D.jpg',
+      description:
+        'Captation verticale native en bord de tribune : duels au milieu de terrain, rythme soutenu et cadrage pensé pour la diffusion mobile.',
+    },
+    {
+      id: 'video-01',
+      title: 'Action terrain — Reel Football',
+      category: 'Highlights sportifs · Format 9:16',
+      format: 'vertical',
+      embedUrl:
+        'https://res.cloudinary.com/g89slk3o/video/upload/v1797504247/v24044gl0000d4ch9gfog65hovguq8rg.mov',
+      thumbnailUrl:
+        'https://res.cloudinary.com/g89slk3o/video/upload/so_1,f_jpg,q_auto,w_900/v1797504247/v24044gl0000d4ch9gfog65hovguq8rg.jpg',
+      description:
+        'Extrait vertical dynamique pensé pour Instagram et TikTok : appels de balle, courses appuyées et énergie du match.',
+    },
+  ],
   services: [
     {
       id: 'service-01',

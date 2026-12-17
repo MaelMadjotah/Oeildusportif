@@ -4,7 +4,9 @@ import {
   buildContactMailtoUrl,
   createSlug,
   filterPhotosByCategory,
+  getCloudinaryVideoPoster,
   optimizeCloudinaryUrl,
+  optimizeCloudinaryVideoUrl,
   parseVideoEmbed,
   sanitizeCmsState,
   validateContactPayload,
@@ -31,7 +33,20 @@ test('optimizeCloudinaryUrl leaves local assets untouched and avoids double-tran
   assert.equal(optimizeCloudinaryUrl(alreadyOptimized), alreadyOptimized);
 });
 
-test('parseVideoEmbed handles YouTube, Vimeo, direct MP4, and rejects unsafe schemes', () => {
+test('optimizeCloudinaryVideoUrl and getCloudinaryVideoPoster transcode .mov to H.264 MP4 and JPEG poster', () => {
+  const movUrl =
+    'https://res.cloudinary.com/g89slk3o/video/upload/v1797504292/IMG_4028.mov';
+  assert.equal(
+    optimizeCloudinaryVideoUrl(movUrl),
+    'https://res.cloudinary.com/g89slk3o/video/upload/f_mp4,vc_h264,q_auto/v1797504292/IMG_4028.mp4',
+  );
+  assert.equal(
+    getCloudinaryVideoPoster(movUrl, 900),
+    'https://res.cloudinary.com/g89slk3o/video/upload/so_1,f_jpg,q_auto,w_900/v1797504292/IMG_4028.jpg',
+  );
+});
+
+test('parseVideoEmbed handles YouTube, Vimeo, direct MP4, Cloudinary MOV, and rejects unsafe schemes', () => {
   const yt = parseVideoEmbed('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
   assert.equal(yt.kind, 'youtube');
   assert.equal(yt.embedUrl, 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0');
@@ -46,6 +61,12 @@ test('parseVideoEmbed handles YouTube, Vimeo, direct MP4, and rejects unsafe sch
 
   const direct = parseVideoEmbed('https://cdn.example.com/reel.mp4');
   assert.equal(direct.kind, 'direct');
+
+  const cloudinaryMov = parseVideoEmbed(
+    'https://res.cloudinary.com/g89slk3o/video/upload/v1797504292/IMG_4028.mov',
+  );
+  assert.equal(cloudinaryMov.kind, 'direct');
+  assert.ok(cloudinaryMov.embedUrl.includes('f_mp4,vc_h264,q_auto'));
 
   const unsafe = parseVideoEmbed('javascript:alert(1)');
   assert.equal(unsafe.kind, 'invalid');

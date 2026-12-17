@@ -15,14 +15,24 @@ import { LightboxModal } from './components/LightboxModal';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { AdminCmsModal, type AdminTab } from './components/AdminCmsModal';
 
-const CMS_STORAGE_KEY = 'oeil_du_sport_cms_v1';
+const CMS_STORAGE_KEY = 'oeil_du_sport_cms_v2';
 
 function loadInitialCms(): CmsState {
   if (typeof window === 'undefined') return DEFAULT_CMS_STATE;
   try {
-    const raw = window.localStorage.getItem(CMS_STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(CMS_STORAGE_KEY) ||
+      window.localStorage.getItem('oeil_du_sport_cms_v1');
     if (!raw) return DEFAULT_CMS_STATE;
-    return sanitizeCmsState(JSON.parse(raw));
+    const sanitized = sanitizeCmsState(JSON.parse(raw));
+    if (sanitized.videos.length === 0 && !window.localStorage.getItem(CMS_STORAGE_KEY)) {
+      return {
+        ...sanitized,
+        videos: DEFAULT_CMS_STATE.videos,
+        projects: DEFAULT_CMS_STATE.projects,
+      };
+    }
+    return sanitized;
   } catch {
     return DEFAULT_CMS_STATE;
   }

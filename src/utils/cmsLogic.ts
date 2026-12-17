@@ -52,13 +52,59 @@ export function optimizeCloudinaryUrl(
   return `${prefix}${marker}${transforms.join(',')}/${rest}`;
 }
 
+/**
+ * Optimizes Cloudinary video URLs (.mov, .mp4, etc.) for universal browser playback
+ * by transcoding to H.264 MP4 with automatic quality (`f_mp4,vc_h264,q_auto`).
+ */
+export function optimizeCloudinaryVideoUrl(url: string): string {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  const marker = '/video/upload/';
+  if (!trimmed.includes('res.cloudinary.com') || !trimmed.includes(marker)) {
+    return trimmed;
+  }
+
+  const [prefix, rest] = trimmed.split(marker);
+  if (!rest) return trimmed;
+
+  const normalizedRest = rest.replace(/\.(mov|mkv|avi|m4v)(\?.*)?$/i, '.mp4$2');
+  const firstSegment = normalizedRest.split('/')[0] ?? '';
+  if (firstSegment.includes('f_mp4') || firstSegment.includes('f_auto')) {
+    return `${prefix}${marker}${normalizedRest}`;
+  }
+
+  return `${prefix}${marker}f_mp4,vc_h264,q_auto/${normalizedRest}`;
+}
+
+/**
+ * Generates an optimized JPEG poster frame from a Cloudinary video URL.
+ */
+export function getCloudinaryVideoPoster(url: string, width = 960): string {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  const marker = '/video/upload/';
+  if (!trimmed.includes('res.cloudinary.com') || !trimmed.includes(marker)) {
+    return '';
+  }
+
+  const [prefix, rest] = trimmed.split(marker);
+  if (!rest) return '';
+
+  // Strip any existing transform segment before /v12345/ if present
+  const versionIdx = rest.search(/(?:^|\/)v\d+\//);
+  const cleanRest = versionIdx >= 0 ? rest.slice(versionIdx).replace(/^\//, '') : rest;
+  const jpgRest = cleanRest.replace(/\.(mov|mp4|webm|m4v|mkv)(\?.*)?$/i, '.jpg');
+
+  return `${prefix}${marker}so_1,f_jpg,q_auto,w_${Math.round(width)}/${jpgRest}`;
+}
+
 export interface ParsedVideoEmbed {
   kind: 'youtube' | 'vimeo' | 'direct' | 'invalid';
   embedUrl: string;
 }
 
 /**
- * Safely parses YouTube, Vimeo, or direct MP4/WebM/Cloudinary video URLs.
+ * Safely parses YouTube, Vimeo, or direct MP4/WebM/MOV/Cloudinary video URLs.
  * Rejects javascript:, data:, or malformed URLs.
  */
 export function parseVideoEmbed(rawUrl: string): ParsedVideoEmbed {
@@ -117,10 +163,11 @@ export function parseVideoEmbed(rawUrl: string): ParsedVideoEmbed {
     return { kind: 'invalid', embedUrl: '' };
   }
 
-  if (
-    /\.(mp4|webm|mov)(\?.*)?$/i.test(parsed.pathname) ||
-    (host.includes('cloudinary.com') && parsed.pathname.includes('/video/upload/'))
-  ) {
+  if (host.includes('cloudinary.com') && parsed.pathname.includes('/video/upload/')) {
+    return { kind: 'direct', embedUrl: optimizeCloudinaryVideoUrl(parsed.toString()) };
+  }
+
+  if (/\.(mp4|webm|mov)(\?.*)?$/i.test(parsed.pathname)) {
     return { kind: 'direct', embedUrl: parsed.toString() };
   }
 
