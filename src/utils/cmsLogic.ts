@@ -3,8 +3,8 @@ import type {
   ContactFormPayload,
   ContactValidationErrors,
   PortfolioPhoto,
-} from '../types/cms';
-import { DEFAULT_CMS_STATE } from '../data/defaultCms';
+} from '../types/cms.ts';
+import { DEFAULT_CMS_STATE } from '../data/defaultCms.ts';
 
 export interface CloudinaryOptions {
   width?: number;

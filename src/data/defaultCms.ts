@@ -1,4 +1,4 @@
-import type { CmsState } from '../types/cms';
+import type { CmsState } from '../types/cms.ts';
 
 export const FOUNDER_PORTRAIT_URL =
   'https://res.cloudinary.com/g89slk3o/image/upload/v1793976718/IMG_3781.jpg';
