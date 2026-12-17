@@ -1,0 +1,6 @@
+{
+  "name": "L'ŒIL DU SPORT",
+  "description": "Photographie sportive, vidéographie et production audiovisuelle sportive en Île-de-France. Capturer l'instant. Raconter le sport.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
